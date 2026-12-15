@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ===== BRAND DESIGN SYSTEM ===== */
+@theme {
+  --color-midnight: #0f0a1f;
+  --color-surface: #1a1330;
+  --color-electric: #7c3aed;
+  --color-deep: #4c1d95;
+  --color-lavender: #c4b5fd;
+  --color-coral: #ff6b6b;
+  --color-mint: #5eead4;
+  --color-sunny: #fbbf24;
+
+  /* ===== FONTS ===== */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; /* headings */
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif; /* text, buttons, nav */
+
+  /* Space Grotesk ka max weight 700 hai. "font-extrabold" wale headings ko 700 pe rakhte hain */
+  --font-weight-extrabold: 700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-midnight);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ===== TYPOGRAPHY ===== */
+/* Headings: Space Grotesk */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.035em; /* bade headline = tight aur confident */
+  line-height: 1.04;
+}
+
+h2 {
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+/* Paragraphs: Inter, aaram se padhne layak */
+p {
+  text-wrap: pretty;
+}
+
+/* Chhote section labels: clean, uppercase, wide spacing */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-mint);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+/* ===== Cinematic page background ===== */
+.bg-cosmos {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(124, 58, 237, 0.34), transparent 70%),
+    radial-gradient(50% 40% at 95% 25%, rgba(255, 107, 107, 0.1), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(76, 29, 149, 0.4), transparent 70%),
+    var(--color-midnight);
+}
+
+/* ===== Glass effect ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ===== Buttons: Inter 600 ===== */
+.btn-primary,
+.btn-ghost,
+.btn-disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s;
+}
+.btn-primary {
+  background: #fff;
+  color: var(--color-deep);
+  box-shadow: 0 10px 30px -12px rgba(196, 181, 253, 0.6);
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 40px -8px rgba(196, 181, 253, 0.85);
+}
+.btn-ghost {
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+.btn-disabled {
+  color: rgba(255, 255, 255, 0.6);
+  border: 1.5px dashed rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: not-allowed;
+}
+
+/* ===== Text effects (subtle) ===== */
+.glow-text {
+  text-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+}
+.gradient-text {
+  color: var(--color-lavender);
+}
+
+/* ===== Game cover placeholder: pixel grid (sirf background pattern, font nahi) ===== */
+.pixel-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* ===== Scroll progress bar ===== */
+.progress-bar {
+  background: linear-gradient(90deg, var(--color-electric), var(--color-coral), var(--color-sunny));
+}
+
+/* ===== Placeholder highlight ===== */
+.ph {
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--color-sunny);
+  padding: 0 0.35rem;
+  border-radius: 0.35rem;
+}
+
+/* ===== Legal pages ===== */
+.legal h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.75rem;
+}
+.legal p {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
